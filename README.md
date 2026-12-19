@@ -39,7 +39,39 @@
 ### Step 12: 
   Stop
 # Program:
+#include <stdio.h>
+
+void swapValue(int a, int b)
+{
+    int t = a;
+    a = b;
+    b = t;
+}
+
+void swapReference(int *a, int *b)
+{
+    int t = *a;
+    *a = *b;
+    *b = t;
+}
+
+int main()
+{
+    int a, b;
+
+    scanf("%d %d", &a, &b);
+
+    swapValue(a, b);
+    printf("After call by value: %d %d\n", a, b);
+
+    swapReference(&a, &b);
+    printf("After call by reference: %d %d\n", a, b);
+
+    return 0;
+}
 # Output:
+<img width="622" height="172" alt="Screenshot 2026-12-19 180548" src="https://github.com/user-attachments/assets/c944d2eb-97eb-42be-b5a7-2528f12cd466" />
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -77,7 +109,29 @@
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+int fib(int n)
+{
+    if (n <= 1)
+        return n;
+    return fib(n - 1) + fib(n - 2);
+}
+
+int main()
+{
+    int n;
+
+    scanf("%d", &n);
+
+    for (int i = 0; i < n; i++)
+        printf("%d ", fib(i));
+
+    return 0;
+}
 # Output:
+<img width="757" height="212" alt="Screenshot 2026-12-19 180709" src="https://github.com/user-attachments/assets/60be3405-6455-4809-a0f4-0ff117eff1ca" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -119,7 +173,29 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 12:
   Stop
 # Program:
+#include <stdio.h>
+
+void printSequence(int n, int upper)
+{
+    if (n > upper)
+        return;
+
+    printf("%d ", n);
+    printSequence(n + 2, upper);
+}
+
+int main()
+{
+    int lower, upper;
+
+    scanf("%d %d", &lower, &upper);
+    printSequence(lower, upper);
+
+    return 0;
+}
 # Output:
+<img width="951" height="230" alt="Screenshot 2026-12-19 180924" src="https://github.com/user-attachments/assets/a1677f76-d6ff-4aec-b6b9-f649c14bf268" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -161,7 +237,32 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int n, sum = 0;
+
+    scanf("%d", &n);
+
+    int *a = calloc(n, sizeof(int));
+    if (a == NULL)
+        return 1;
+
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &a[i]);
+        sum += a[i];
+    }
+
+    printf("Sum = %d\n", sum);
+
+    free(a);
+    return 0;
+}
 # Output:
+<img width="467" height="157" alt="Screenshot 2026-12-19 181056" src="https://github.com/user-attachments/assets/b78ab5f1-5c1d-4c7b-8fc9-4e3056785c8b" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -197,6 +298,29 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+void display(int a[], int n)
+{
+    for (int i = 0; i < n; i++)
+        printf("%d ", a[i]);
+}
+
+int main()
+{
+    int a[100], n;
+
+    scanf("%d", &n);
+
+    for (int i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    display(a, n);
+
+    return 0;
+}
 # Output:
+<img width="432" height="162" alt="Screenshot 2026-12-19 181412" src="https://github.com/user-attachments/assets/a5a1d91e-f528-457b-9f7f-1f693fa90fcd" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
